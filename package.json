@@ -1,0 +1,55 @@
+{
+  "name": "@guinetik/logger",
+  "version": "1.0.0",
+  "description": "A flexible, component-filterable logger with localStorage persistence and zero dependencies",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "public": "npm run build && node scripts/makepublic.js",
+    "deploy": "npm run public && gh-pages -d public --dotfiles --add",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "logger",
+    "logging",
+    "console",
+    "debug",
+    "filter",
+    "component",
+    "browser",
+    "vanilla",
+    "typescript"
+  ],
+  "author": "Joao Guilherme (Guinetik) <guinetik@gmail.com>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guinetik/logger-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/guinetik/logger-js/issues"
+  },
+  "homepage": "https://github.com/guinetik/logger-js#readme",
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

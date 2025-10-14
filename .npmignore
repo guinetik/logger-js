@@ -1,0 +1,21 @@
+# Development files
+src/
+vite.config.js
+.gitignore
+
+# Dependencies
+node_modules/
+
+# Build artifacts
+*.log
+
+# Testing
+coverage/
+.nyc_output/
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
