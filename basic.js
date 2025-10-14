@@ -15,6 +15,8 @@ apiLog.debug('Request headers:', { 'Content-Type': 'application/json' });
 dbLog.info('Connecting to database');
 dbLog.debug('Connection pool size:', 10);
 
+window.logFilter.enableAll();
+
 // Component filtering in browser console:
 // window.logFilter.enable('UI');           // Only UI logs
 // window.logFilter.disable('Database');    // Hide Database logs
