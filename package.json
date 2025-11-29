@@ -1,16 +1,18 @@
 {
   "name": "@guinetik/logger",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A flexible, component-filterable logger with localStorage persistence and zero dependencies",
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -19,7 +21,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && cp src/index.d.ts dist/index.d.ts",
     "dev": "vite build --watch",
     "public": "npm run build && node scripts/makepublic.js",
     "deploy": "npm run public && gh-pages -d public --dotfiles --add",

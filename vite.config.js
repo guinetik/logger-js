@@ -1,28 +1,35 @@
-import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import { defineConfig } from "vite";
+import { resolve } from "path";
 
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.js'),
-      name: 'GuinetikLogger',
-      fileName: 'index',
-      formats: ['es']
+      entry: resolve(__dirname, "src/index.js"),
+      name: "GuinetikLogger",
+      formats: ["es", "cjs"],
     },
-    target: 'es2022',
-    outDir: 'dist',
+    target: "es2022",
+    outDir: "dist",
     emptyOutDir: true,
     sourcemap: true,
-    minify: 'esbuild',
+    minify: "esbuild",
     rollupOptions: {
-      output: {
-        preserveModules: false,
-        exports: 'named'
-      }
+      output: [
+        {
+          format: "es",
+          entryFileNames: "index.mjs",
+          preserveModules: false,
+          exports: "named",
+        },
+        {
+          format: "cjs",
+          entryFileNames: "index.cjs",
+          preserveModules: false,
+          exports: "named",
+        },
+      ],
     },
-    // Don't copy public folder contents to dist
-    copyPublicDir: false
+    copyPublicDir: false,
   },
-  // Rename the public directory so Vite doesn't auto-process it
-  publicDir: false
+  publicDir: false,
 });

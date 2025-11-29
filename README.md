@@ -60,6 +60,14 @@ window.logFilter.status();
 window.logFilter.list();
 ```
 
+**Note:** `window.loggerjs` is available as an alias for `window.logFilter`:
+
+```javascript
+// These are equivalent:
+window.logFilter.enable('MyComponent');
+window.loggerjs.enable('MyComponent');
+```
+
 Settings persist across page reloads via localStorage!
 
 ## Log Levels
@@ -77,6 +85,57 @@ log.warn('Warnings and above');
 log.info('Info and above');
 log.debug('Debug and above');
 log.trace('Everything');
+```
+
+## Timestamps
+
+Timestamps are **enabled by default** and show in ISO format with brackets:
+
+```javascript
+const log = createLogger({ prefix: 'App' });
+
+log.info('This message has a timestamp');
+// Output: [2024-11-29T10:30:45.123Z] [App] This message has a timestamp
+```
+
+To disable timestamps:
+
+```javascript
+const log = createLogger({ 
+  prefix: 'App',
+  showTimestamp: false
+});
+
+log.info('No timestamp here');
+// Output: [App] No timestamp here
+```
+
+### Custom Format
+
+Customize the output format using placeholders: `{timestamp}`, `{prefix}`, and `{message}`:
+
+```javascript
+// Default format
+const log1 = createLogger({ 
+  prefix: 'App',
+  format: '[{timestamp}] [{prefix}] {message}'
+});
+
+// Compact format
+const log2 = createLogger({ 
+  prefix: 'API',
+  format: '{timestamp} {prefix}: {message}'
+});
+
+// Minimal format
+const log3 = createLogger({ 
+  prefix: 'DB',
+  format: '{message}'
+});
+
+log1.info('Default'); // [2024-11-29T10:30:45.123Z] [App] Default
+log2.info('Compact'); // 2024-11-29T10:30:45.123Z API: Compact
+log3.info('Minimal'); // Minimal
 ```
 
 ## Advanced Usage
@@ -145,6 +204,8 @@ Creates a new logger instance.
 - `level` (string) - Log level: 'error' | 'warn' | 'info' | 'debug' | 'trace' (default: 'info')
 - `prefix` (string) - Prefix for log messages (default: '')
 - `redactSecrets` (boolean) - Redact potential secrets (default: false)
+- `showTimestamp` (boolean) - Show ISO timestamps in logs (default: true)
+- `format` (string) - Output format with placeholders: {timestamp}, {prefix}, {message} (default: '[{timestamp}] [{prefix}] {message}')
 - `console` (Console) - Console object to use (default: global console)
 
 ### Logger Methods
@@ -166,9 +227,9 @@ Creates a new logger instance.
 - `disable()` - Disable logging
 - `isEnabled()` - Check if enabled
 
-### window.logFilter (Browser Only)
+### window.logFilter / window.loggerjs (Browser Only)
 
-Global filtering interface automatically available in browser:
+Global filtering interface automatically available in browser (both `window.logFilter` and `window.loggerjs` are aliases):
 
 - `enable(...components)` - Enable components
 - `disable(...components)` - Disable components
@@ -231,7 +292,43 @@ const log: Logger = createLogger({
   prefix: 'TypeScript',
   level: 'debug' as LogLevel
 });
+
+// window.loggerjs is also typed
+window.loggerjs.enable('MyComponent');
 ```
+
+## Module Support
+
+This package supports both ESM and CommonJS:
+
+### ESM (Recommended)
+
+```javascript
+import { createLogger } from '@guinetik/logger';
+```
+
+### CommonJS
+
+```javascript
+const { createLogger } = require('@guinetik/logger');
+```
+
+### Jest Configuration
+
+If you're using Jest with this package, the exports field automatically handles module resolution:
+
+```javascript
+// jest.config.js
+module.exports = {
+  testEnvironment: 'jsdom',
+  // No additional configuration needed!
+};
+```
+
+The package exports:
+- **ESM**: `dist/index.mjs` (modern bundle)
+- **CommonJS**: `dist/index.cjs` (Node.js compatible)
+- **Types**: `dist/index.d.ts` (TypeScript definitions)
 
 ## License
 

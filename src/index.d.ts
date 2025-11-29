@@ -3,7 +3,7 @@
 /**
  * Log level types
  */
-export type LogLevel = 'error' | 'warn' | 'info' | 'debug' | 'trace';
+export type LogLevel = "error" | "warn" | "info" | "debug" | "trace";
 
 /**
  * Log levels enum with numeric values
@@ -29,12 +29,12 @@ export abstract class StorageAdapter {
    * Gets an item from storage
    */
   getItem(key: string): string | null;
-  
+
   /**
    * Sets an item in storage
    */
   setItem(key: string, value: string): void;
-  
+
   /**
    * Removes an item from storage
    */
@@ -72,12 +72,12 @@ export abstract class GlobalAdapter {
    * Gets the global object
    */
   getGlobal(): object;
-  
+
   /**
    * Sets a property on the global object
    */
   setGlobalProperty(key: string, value: any): void;
-  
+
   /**
    * Checks if a property exists on the global object
    */
@@ -120,42 +120,42 @@ export interface LoggingManagerOptions {
  */
 export class LoggingManager {
   constructor(options?: LoggingManagerOptions);
-  
+
   /**
    * Enables logging for specific components
    */
   enable(...components: string[]): void;
-  
+
   /**
    * Disables logging for specific components
    */
   disable(...components: string[]): void;
-  
+
   /**
    * Enables logging for all components
    */
   enableAll(): void;
-  
+
   /**
    * Disables logging for all components except errors
    */
   disableAll(): void;
-  
+
   /**
    * Shows current logging status
    */
   status(): void;
-  
+
   /**
    * Lists available components that have loggers
    */
   listComponents(): void;
-  
+
   /**
    * Checks if a component should log
    */
   isComponentEnabled(component: string): boolean;
-  
+
   /**
    * Registers a component for tracking
    */
@@ -170,6 +170,8 @@ export interface LoggerOptions {
   level?: LogLevel;
   prefix?: string;
   redactSecrets?: boolean;
+  showTimestamp?: boolean;
+  format?: string;
   loggingManager?: LoggingManager;
   console?: Console;
 }
@@ -179,82 +181,82 @@ export interface LoggerOptions {
  */
 export class Logger {
   constructor(options?: LoggerOptions);
-  
+
   /**
    * Logs an error message
    */
   error(message: string, ...args: any[]): void;
-  
+
   /**
    * Logs a warning message
    */
   warn(message: string, ...args: any[]): void;
-  
+
   /**
    * Logs an info message
    */
   info(message: string, ...args: any[]): void;
-  
+
   /**
    * Logs a general message
    */
   log(message: string, ...args: any[]): void;
-  
+
   /**
    * Logs a debug message
    */
   debug(message: string, ...args: any[]): void;
-  
+
   /**
    * Logs a trace message
    */
   trace(message: string, ...args: any[]): void;
-  
+
   /**
    * Logs a table of data
    */
   table(data: any, columns?: string[]): void;
-  
+
   /**
    * Creates a new group in the console
    */
   group(label: string): void;
-  
+
   /**
    * Creates a new collapsed group in the console
    */
   groupCollapsed(label: string): void;
-  
+
   /**
    * Ends the current console group
    */
   groupEnd(): void;
-  
+
   /**
    * Starts a timer with the given label
    */
   time(label: string): void;
-  
+
   /**
    * Ends a timer with the given label
    */
   timeEnd(label: string): void;
-  
+
   /**
    * Sets the log level
    */
   setLevel(level: LogLevel): void;
-  
+
   /**
    * Enables logging
    */
   enable(): void;
-  
+
   /**
    * Disables logging
    */
   disable(): void;
-  
+
   /**
    * Checks if logging is enabled
    */
@@ -285,6 +287,14 @@ export interface LogFilterInterface {
 
 declare global {
   interface Window {
+    /**
+     * Global log filter interface
+     */
     logFilter: LogFilterInterface;
+
+    /**
+     * Alias for logFilter
+     */
+    loggerjs: LogFilterInterface;
   }
 }
